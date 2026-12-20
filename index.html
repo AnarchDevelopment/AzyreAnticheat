@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AzyreAC — anticheat profesional para PocketMine-MP API 2.0.0 con detección de movimiento y combate.">
-  <title>AzyreAC — Anticheat profesional para PocketMine</title>
+  <meta name="description" content="AzyreAC — professional, server-side anti-cheat for PocketMine-MP API 2.0.0.">
+  <title>AzyreAC — Professional Anti-Cheat for PocketMine</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
   <div class="ambient" aria-hidden="true">
     <div class="ambient__grid"></div>
     <div class="ambient__glow ambient__glow--one"></div>
@@ -15,111 +18,147 @@
     <div class="ambient__particles" id="particles"></div>
   </div>
 
-  <header class="topbar">
-    <a class="brand" href="#inicio">
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#home" data-scroll>
       <span class="brand__mark">A</span>
       <span class="brand__name">Azyre<span>AC</span></span>
     </a>
-    <nav class="nav">
-      <a href="#caracteristicas">Características</a>
-      <a href="#checks">Checks</a>
-      <a href="#comandos">Comandos</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#features" data-scroll>Features</a>
+      <a href="#pipeline" data-scroll>How it works</a>
+      <a href="#checks" data-scroll>Checks</a>
+      <a href="#commands" data-scroll>Commands</a>
       <a class="nav__cta" href="https://github.com/AnarchDevelopment/AzyreAnticheat" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero" id="inicio">
-      <div class="hero__copy">
+    <section class="hero" id="home">
+      <div class="hero__copy" data-parallax="-0.05">
         <span class="eyebrow"><i></i> PocketMine-MP · API 2.0.0</span>
         <h1 class="hero__title" data-text="AzyreAC">AzyreAC</h1>
         <p class="hero__lead">
-          Protección server-side que detecta trampas sin arruinar el juego legítimo.
-          Caídas, natación, knockback y latencia alta están compensados por diseño.
+          Server-side protection that catches cheats without punishing legitimate play.
+          Falls, swimming, knockback and high latency are accounted for by design.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="https://github.com/AnarchDevelopment/AzyreAnticheat/releases" target="_blank" rel="noopener">
-            Descargar plugin <span aria-hidden="true">↗</span>
+            Download plugin <span aria-hidden="true">↗</span>
           </a>
           <a class="btn btn--ghost" href="https://anarchdevelopment.github.io/AzyreAC-Doxygen/" target="_blank" rel="noopener">
-            Ver documentación
+            Read documentation
           </a>
         </div>
         <dl class="metrics">
-          <div><dt>06</dt><dd>Checks activos</dd></div>
-          <div><dt>7.x</dt><dd>PHP soportado</dd></div>
+          <div><dt>06</dt><dd>Active checks</dd></div>
+          <div><dt>7.x</dt><dd>PHP supported</dd></div>
           <div><dt>GPL</dt><dd>3.0 · open source</dd></div>
         </dl>
       </div>
 
-      <div class="hero__stage" id="stage">
+      <div class="hero__stage" id="stage" data-parallax="0.1">
         <div class="halo"></div>
-        <div class="shield" data-tilt data-depth="22">
-          <div class="shield__face shield__face--front">
-            <div class="shield__core">A</div>
-            <span class="shield__label">PROTECTION ENGINE</span>
+        <div class="prism" id="prism" data-depth="30">
+          <div class="prism__face prism__face--front">
+            <div class="prism__core">A</div>
+            <span class="prism__label">PROTECTION ENGINE</span>
           </div>
-          <div class="shield__face shield__face--back"></div>
-          <div class="shield__face shield__face--top"></div>
-          <div class="shield__face shield__face--bottom"></div>
-          <div class="shield__face shield__face--left"></div>
-          <div class="shield__face shield__face--right"></div>
+          <div class="prism__face prism__face--back"></div>
+          <div class="prism__face prism__face--top"></div>
+          <div class="prism__face prism__face--bottom"></div>
+          <div class="prism__face prism__face--left"></div>
+          <div class="prism__face prism__face--right"></div>
+          <span class="prism__scan"></span>
         </div>
-        <div class="orbit orbit--one"></div>
-        <div class="orbit orbit--two"></div>
+        <div class="ring ring--one"></div>
+        <div class="ring ring--two"></div>
+        <div class="ring ring--three"></div>
+        <div class="stage__floor"></div>
       </div>
+
+      <a class="scroll-hint" href="#features" data-scroll>Scroll to explore <span aria-hidden="true">↓</span></a>
     </section>
 
-    <section class="section" id="caracteristicas">
+    <section class="section" id="features">
       <header class="section__head">
-        <span class="eyebrow">Diseñado para servidores reales</span>
-        <h2>Seguridad con criterio</h2>
-        <p>Cada check entiende el contexto del jugador antes de levantar una alerta.</p>
+        <span class="eyebrow">Built for real servers</span>
+        <h2>Security with judgement</h2>
+        <p>Every check understands player context before it raises an alert.</p>
       </header>
       <div class="cards">
         <article class="card" data-tilt>
-          <div class="card__icon">⌁</div>
-          <h3>Movimiento preciso</h3>
-          <p>Velocidad, salto y caída compensados por ping, agua/lava y knockout.</p>
+          <span class="card__icon">⌁</span>
+          <h3>Movement intelligence</h3>
+          <p>Speed, jumping and falling are compensated for ping, water and lava, and knockback.</p>
+          <span class="card__line"></span>
         </article>
         <article class="card" data-tilt>
-          <div class="card__icon">⚔</div>
-          <h3>Combate justo</h3>
-          <p>Rango de melee y patrones de clic con análisis de consistencia CPS.</p>
+          <span class="card__icon">⚔</span>
+          <h3>Combat integrity</h3>
+          <p>Melee range and click patterns are verified with configurable CPS consistency.</p>
+          <span class="card__line"></span>
         </article>
         <article class="card" data-tilt>
-          <div class="card__icon">◎</div>
-          <h3>Exenciones claras</h3>
-          <p>Creativo, monturas, teleport y mundos completos fuera de las comprobaciones.</p>
+          <span class="card__icon">◎</span>
+          <h3>Clean exemptions</h3>
+          <p>Creative, mounts, teleports and whole worlds stay outside the checks.</p>
+          <span class="card__line"></span>
         </article>
         <article class="card" data-tilt>
-          <div class="card__icon">⌘</div>
-          <h3>Configuración viva</h3>
-          <p>Ajusta umbrales y estados desde el juego con /ac ccheck y /ac wcheck.</p>
+          <span class="card__icon">⌘</span>
+          <h3>Live configuration</h3>
+          <p>Tune thresholds and states in-game with /ac ccheck and /ac wcheck.</p>
+          <span class="card__line"></span>
         </article>
       </div>
     </section>
 
-    <section class="section section--alt" id="checks">
+    <section class="section section--alt" id="pipeline">
       <header class="section__head">
-        <span class="eyebrow">Motor de detección</span>
-        <h2>Seis checks, cero ruido</h2>
+        <span class="eyebrow">Decision pipeline</span>
+        <h2>From signal to verdict</h2>
+        <p>A three-stage flow keeps alerts accurate and enforcement predictable.</p>
+      </header>
+      <div class="pipeline">
+        <article class="step" data-tilt>
+          <span class="step__no">01</span>
+          <h3>Observe</h3>
+          <p>Movement, combat and environment signals are collected server-side.</p>
+        </article>
+        <article class="step" data-tilt>
+          <span class="step__no">02</span>
+          <h3>Analyze</h3>
+          <p>Context filters remove false positives from lag, fluids and knockback.</p>
+        </article>
+        <article class="step" data-tilt>
+          <span class="step__no">03</span>
+          <h3>Act</h3>
+          <p>Alerts, flags and punishments fire only after the violation threshold.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="checks">
+      <header class="section__head">
+        <span class="eyebrow">Detection engine</span>
+        <h2>Six checks, zero noise</h2>
+        <p>Each detector is self-contained and easy to tune from config.yml.</p>
       </header>
       <div class="checks">
-        <div class="check"><span class="check__tag">speed</span><p>Movimiento horizontal sobre la velocidad de sprint esperada.</p></div>
-        <div class="check"><span class="check__tag">motion</span><p>Saltos imposibles y caídas por encima de la velocidad terminal.</p></div>
-        <div class="check"><span class="check__tag">glide</span><p>Slow-fall: caída más lenta de lo que permite la gravedad.</p></div>
-        <div class="check"><span class="check__tag">reach</span><p>Ataques cuerpo a cuerpo fuera del rango legítimo.</p></div>
-        <div class="check"><span class="check__tag">cps</span><p>Cadencia de clic por encima del límite humano configurable.</p></div>
-        <div class="check"><span class="check__tag">pattern</span><p>Macro con intervalos casi idénticos y alta frecuencia.</p></div>
+        <div class="check"><span class="check__tag">speed</span><p>Horizontal movement above the expected sprint speed.</p></div>
+        <div class="check"><span class="check__tag">motion</span><p>Impossible jumps and falls beyond terminal velocity.</p></div>
+        <div class="check"><span class="check__tag">glide</span><p>Slow-fall: descending slower than gravity allows.</p></div>
+        <div class="check"><span class="check__tag">reach</span><p>Melee attacks from outside the legitimate attack distance.</p></div>
+        <div class="check"><span class="check__tag">cps</span><p>Click rate above the configurable human threshold.</p></div>
+        <div class="check"><span class="check__tag">pattern</span><p>Macro-like intervals with near-identical timing.</p></div>
       </div>
     </section>
 
-    <section class="section" id="comandos">
+    <section class="section section--alt" id="commands">
       <header class="section__head">
-        <span class="eyebrow">Administración</span>
-        <h2>Control total desde el chat</h2>
-        <p>Todos los comandos son op-only por defecto.</p>
+        <span class="eyebrow">Administration</span>
+        <h2>Full control from chat</h2>
+        <p>All commands are operator-only by default.</p>
       </header>
       <div class="terminal" data-tilt>
         <div class="terminal__bar"><i></i><i></i><i></i><span>server console</span></div>
@@ -129,20 +168,30 @@
 <span class="c-warn">[!!]</span> Glide ......... disabled in world_nether
 
 <span class="c-dim">></span> /ac exempt Stever
-<span class="c-ok">[OK]</span> Stever excluido de todos los checks
+<span class="c-ok">[OK]</span> Stever excluded from all checks
 
 <span class="c-dim">></span> /flags on
-<span class="c-ok">[OK]</span> Enforcement activado</code></pre>
+<span class="c-ok">[OK]</span> Enforcement enabled</code></pre>
+      </div>
+    </section>
+
+    <section class="cta" id="download">
+      <div class="cta__panel" data-tilt data-depth="14">
+        <span class="eyebrow">Deploy in minutes</span>
+        <h2>Ready to secure your server?</h2>
+        <p>Drop the plugin into your plugins folder and restart. Defaults are tuned for competitive play.</p>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="https://github.com/AnarchDevelopment/AzyreAnticheat/releases" target="_blank" rel="noopener">Get the build <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href="https://github.com/AnarchDevelopment/AzyreAnticheat/blob/main/README.md" target="_blank" rel="noopener">Setup guide</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div>
-      <strong>AzyreAC</strong> · Anticheat para PocketMine-MP API 2.0.0
-    </div>
+    <div><strong>AzyreAC</strong> · Anti-cheat for PocketMine-MP API 2.0.0</div>
     <div class="footer__links">
-      <a href="https://github.com/AnarchDevelopment/AzyreAnticheat" target="_blank" rel="noopener">Código</a>
+      <a href="https://github.com/AnarchDevelopment/AzyreAnticheat" target="_blank" rel="noopener">Source</a>
       <a href="https://anarchdevelopment.github.io/AzyreAC-Doxygen/" target="_blank" rel="noopener">Doxygen</a>
       <span>GPL-3.0</span>
     </div>
