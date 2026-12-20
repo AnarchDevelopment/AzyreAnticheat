@@ -1,0 +1,56 @@
+﻿name: Doxygen
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  generate-and-publish:
+    name: Generate and publish Doxygen
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout AzyreAntiCheat
+        uses: actions/checkout@v4
+        with:
+          path: AzyreAntiCheat
+          fetch-depth: 0
+
+      - name: Checkout AzyreAC-Doxygen
+        uses: actions/checkout@v4
+        with:
+          repository: AnarchDevelopment/AzyreAC-Doxygen
+          path: AzyreAC-Doxygen
+          token: ${{ secrets.DOXYGEN_REPO_TOKEN }}
+
+      - name: Install Doxygen
+        run: sudo apt-get update && sudo apt-get install -y doxygen graphviz
+
+      - name: Generate documentation
+        working-directory: AzyreAC-Doxygen
+        shell: bash
+        run: |
+          set -euo pipefail
+          SHORT_SHA="$(git -C ../AzyreAntiCheat rev-parse --short HEAD)"
+          PROJECT_NUMBER="commit ${SHORT_SHA}" doxygen Doxyfile
+
+      - name: Publish to AzyreAC-Doxygen
+        working-directory: AzyreAC-Doxygen
+        shell: bash
+        run: |
+          set -euo pipefail
+          SHORT_SHA="$(git -C ../AzyreAntiCheat rev-parse --short HEAD)"
+          FULL_SHA="$(git -C ../AzyreAntiCheat rev-parse HEAD)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No documentation changes to publish."
+            exit 0
+          fi
+          git commit -m "docs: update doxygen for ${SHORT_SHA}" -m "Source: AnarchDevelopment/AzyreAnticheat@${FULL_SHA}"
+          git push origin HEAD
