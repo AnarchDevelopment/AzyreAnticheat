@@ -1,0 +1,131 @@
+# AzyreAC configuration
+
+# Whether checks may actively enforce (cancel/deny the flagged action).
+# Off = alerts only. This is the initial state loaded on startup; the in-game
+# command /flags can still toggle it per session.
+ac-flags: true
+
+# Whether automatic punishments (warn/kick/ban) are applied.
+# Off = alerts only. Initial state loaded on startup; /punishments can toggle it.
+ac-punishments: true
+
+# Speed check settings (horizontal movement, measured in blocks/second)
+speed:
+  # Multiplier applied over the player's expected sprint speed before flagging
+  multiplier: 1.7
+  # Fixed blocks/second always allowed (handles packet jitter)
+  slack: 0.5
+  # Ping compensation: expected * (ping/1000) * ping-multiplier extra blocks/sec
+  ping-multiplier: 1.0
+  # Amount of consecutive flagged windows required before an alert is fired
+  min-flags: 2
+
+# Motion check settings (vertical movement, measured in blocks/second)
+motion:
+  # Multiplier applied over the max legit jump velocity (includes Jump Boost)
+  up-multiplier: 1.3
+  # Fixed blocks/second always allowed on the upward speed
+  up-tolerance: 1.0
+  # Max falling speed (blocks/second) before flagging (terminal velocity ~80)
+  max-down: 110.0
+  # Amount of consecutive flagged windows required before an alert is fired
+  min-flags: 2
+
+# Glide check settings (falling slower than gravity would allow)
+glide:
+  # Seconds a player must stay airborne before being checked
+  min-air-time: 2.0
+  # Maximum average fall speed (blocks/second) considered legitimate
+  max-glide: 18.0
+  # Amount of consecutive flagged windows required before an alert is fired
+  min-flags: 2
+
+# Reach check settings (melee attack distance)
+reach:
+  # Maximum legitimate attack distance (blocks) to the victim hitbox
+  max-distance: 6.0
+  # Extra distance allowed while the attacker is sprinting
+  sprint-max-distance: 7.0
+
+# AutoClicker check settings (attack swing rate)
+autoclicker:
+  # Maximum clicks per second considered legitimate (humans reach ~14)
+  max-cps: 15.0
+  # Length (seconds) of the sliding window used to measure clicks/second
+  window: 1.0
+  # Amount of consecutive flagged samples required before an alert fires
+  min-flags: 2
+  # Also count LEFT_CLICK_BLOCK (block breaking). Off: only air swings + hits
+  count-blocks: false
+  # Method 2 (consistent pattern): a macro clicks at a fixed frequency, so the
+  # intervals between clicks are almost identical. cv = stddev / mean interval.
+  # Minimum inter-click intervals required before judging consistency
+  consistency-min-samples: 8
+  # Only flag consistent patterns above this many clicks/second (> 15 CPS)
+  consistency-min-cps: 15.0
+  # Max coefficient of variation of the intervals. Lower = stricter.
+  # Humans jitter their timing a lot (cv > 0.2); macros are near 0.
+  consistency-max-cv: 0.1
+  # Consecutive consistent samples required before an alert fires
+  consistency-min-flags: 2
+
+# Alert settings
+alerts:
+  # Cooldown in milliseconds between violations/alerts of the same player+check
+  cooldown: 100
+  # Cooldown in milliseconds between enforcements (teleport-back) of a player.
+  # Movement flags revert the player to its last position instead of cancelling
+  # the move event: on this core cancelling desyncs the entity and lags the
+  # server. A higher value = less server load but slower reversals.
+  enforce-cooldown: 500
+  # Players holding this permission are never checked by any check. Set it to
+  # your fly plugin's permission node (e.g. essentials.fly) so users of /fly
+  # are never flagged even if the fly plugin does not enable allow-flight.
+  # Empty = disabled.
+  exempt-permission: ""
+
+# Discord webhook logging for anticheat alerts
+send-log:
+   webhook: "webhook_link_here"
+
+# Broadcast messages sent to the whole server when a punishment is applied
+broadcast:
+  # Whether any punishment broadcast is sent at all
+  show-broadcast: true
+  # Empty message = no broadcast for that action
+  kick-message: "&9Azyre &8» &f%player% has kicked out from: &6%check%"
+  ban-message: "&9Azyre &8» &f%player% has been banned from: &6%check%"
+  ban-ip: "&9Azyre &8» &f%player% has been ip-banned from: &6%check%"
+
+# Automatic punishments applied once the player's VL crosses each threshold.
+# Actions fire in ascending order of VL, once per threshold per player+check.
+# Available actions: warn, kick, ban, ip-ban
+punishments:
+  # External command mode per action. use-command: false = plugin system
+  # (messages below), true = run a console command instead (without the /).
+  # Available placeholders: %player%, %ip%, %uuid%, %check%, %type%, %vl%, %reason%
+  ban:
+    use-command: false
+    command: ""
+  kick:
+    use-command: false
+    command: ""
+  ip-ban:
+    use-command: false
+    command: ""
+  # Warn is always handled by the plugin; optional message shown to the player
+  warn:
+    # false = silent warning (no message sent, still logged to console)
+    show-message: false
+    message: "&9Azyre &8» &fBehavior not allowed: &6%check% &f(VL: &c%vl%&f)."
+
+  # Per-action messages shown to the punished player
+  message-kick: "&9Azyre &8» &fYou were &ckicked &fby the anti-cheat: &6%check%&f. (VL: &c%vl%&f) &7Disable any cheat client or modifications and rejoin."
+  message-ban: "&9Azyre &8» &fYou were &cbanned &fby the anti-cheat: &6%check%&f. (VL: &c%vl%&f) &7Contact staff if you believe this is an error."
+  message-ip-ban: "&9Azyre &8» &fYou were &cip-banned &fby the anti-cheat: &6%check%&f. (VL: &c%vl%&f) &7Contact staff if you believe this is an error."
+  # Ban length in seconds (0 = permanent)
+  ban-duration: 0
+  actions:
+    - { vl: 10, action: "warn" }
+    - { vl: 25, action: "kick" }
+    - { vl: 50, action: "ban" }

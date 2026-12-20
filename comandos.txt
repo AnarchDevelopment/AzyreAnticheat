@@ -1,0 +1,171 @@
+================================================================================
+                         AZYREAC - LISTA DE COMANDOS
+================================================================================
+
+Todos los comandos requieren privilegios de operador (OP) por defecto.
+
+--------------------------------------------------------------------------------
+1. /showalerts
+--------------------------------------------------------------------------------
+  Descripción:  Activa o desactiva la recepción de alertas del anticheat para ti.
+  Uso:          /showalerts <on|off>
+  Alias:        /alerts
+  Permiso:      azyreac.command.showalerts (default: op)
+  Ejemplo:      /showalerts on
+
+--------------------------------------------------------------------------------
+2. /punishments
+--------------------------------------------------------------------------------
+  Descripción:  Activa o desactiva globalmente las sanciones automáticas
+                (warn, kick, ban, ip-ban) del anticheat.
+  Uso:          /punishments <enable|disable>
+  Alias:        /puns  (también acepta on / off)
+  Permiso:      azyreac.command.punishments (default: op)
+  Ejemplo:      /punishments enable
+
+--------------------------------------------------------------------------------
+3. /flags
+--------------------------------------------------------------------------------
+  Descripción:  Activa o desactiva la aplicación activa (enforcement) de los
+                checks (cancelar o revertir acciones del jugador como teleport
+                atrás en movimiento o cancelación del clic).
+  Uso:          /flags <on|off>  (también acepta enable / disable)
+  Alias:        (ninguno)
+  Permiso:      azyreac.command.flags (default: op)
+  Ejemplo:      /flags on
+
+--------------------------------------------------------------------------------
+4. /add-exclusion
+--------------------------------------------------------------------------------
+  Descripción:  Excluye un mundo específico de todas las comprobaciones,
+                alertas y sanciones del anticheat. Se guarda en exclusions.json.
+  Uso:          /add-exclusion <nombre del mundo>
+  Alias:        /addexclusion, /exworld
+  Permiso:      azyreac.command.addexclusion (default: op)
+  Ejemplo:      /add-exclusion lobby
+
+--------------------------------------------------------------------------------
+5. /remove-exclusion
+--------------------------------------------------------------------------------
+  Descripción:  Remueve un mundo de la lista de mundos excluidos.
+  Uso:          /remove-exclusion <nombre del mundo>
+  Alias:        /removeexclusion, /unexworld
+  Permiso:      azyreac.command.removeexclusion (default: op)
+  Ejemplo:      /remove-exclusion lobby
+
+--------------------------------------------------------------------------------
+6. /chistory
+--------------------------------------------------------------------------------
+  Descripción:  Muestra el historial de flags/violaciones almacenado de un
+                jugador en la base de datos (PCheck.db).
+  Uso:          /chistory <jugador> [página]
+  Alias:        /checkhistory
+  Permiso:      azyreac.command.chistory (default: op)
+  Ejemplo:      /chistory Steve 1
+
+--------------------------------------------------------------------------------
+7. /disable-check
+--------------------------------------------------------------------------------
+  Descripción:  Deshabilita un check específico en tiempo de ejecución sin
+                necesidad de reiniciar el servidor.
+  Uso:          /disable-check <nombre del check>
+  Alias:        /disablecheck, /checkoff
+  Permiso:      azyreac.command.disablecheck (default: op)
+  Checks disp.: Speed, Motion, Glide, Reach, AutoClicker
+  Ejemplo:      /disable-check Speed
+
+--------------------------------------------------------------------------------
+8. /enable-check
+--------------------------------------------------------------------------------
+  Descripción:  Vuelve a habilitar un check previamente desactivado.
+  Uso:          /enable-check <nombre del check>
+  Alias:        /enablecheck, /checkon
+  Permiso:      azyreac.command.enablecheck (default: op)
+  Checks disp.: Speed, Motion, Glide, Reach, AutoClicker
+  Ejemplo:      /enable-check Speed
+
+--------------------------------------------------------------------------------
+9. /checklist
+--------------------------------------------------------------------------------
+  Descripción:  Lista todos los checks registrados junto con su tipo y su estado
+                actual (enabled / disabled).
+  Uso:          /checklist
+  Alias:        /checks
+  Permiso:      azyreac.command.checklist (default: op)
+  Ejemplo:      /checklist
+
+--------------------------------------------------------------------------------
+10. /ac
+--------------------------------------------------------------------------------
+  Descripción:  Comandos de administración general, persistencia y configuración.
+  Uso:          /ac <help|listworlds|wcheck|ccheck|cconfig|exempt|unexempt|exemptlist>
+  Alias:        /azyre
+  Permiso:      azyreac.command.ac (default: op)
+  Subcomandos:
+    • /ac help [page]
+        Muestra la lista de comandos disponibles en formato: [command] | [description]
+        Ejemplo: /ac help 1
+
+    • /ac listworlds [page]
+        Consulta la lista paginada de todos los mundos exentos (Azyre.json).
+        Ejemplo: /ac listworlds 1
+
+    • /ac wcheck <disable|enable> <check> <world>
+        Activa o desactiva un check exclusivamente en un mundo determinado.
+        Persiste los cambios en checks.yml.
+        Ejemplo: /ac wcheck disable Speed world_nether
+        Ejemplo: /ac wcheck enable Speed world_nether
+
+    • /ac ccheck <check> <config> <value>
+        Modifica una opción de configuración de un check en runtime y la guarda
+        en config.yml. Valida el tipo de dato (boolean, integer, float, string).
+        Ejemplo: /ac ccheck Reach max-distance 5.5
+        Ejemplo: /ac ccheck Speed multiplier 1.8
+        Ejemplo: /ac ccheck AutoClicker count-blocks true
+
+    • /ac cconfig <check> [page]
+        Consulta las opciones de configuración registradas para un check, su
+        descripción y su valor actual de forma paginada.
+        Formato: {config name} | {description} | {value}
+        Ejemplo: /ac cconfig Speed 1
+
+    • /ac exempt <jugador>
+        Exime a un jugador de todos los checks (persiste UUID/nombre en Azyre.json).
+        Ejemplo: /ac exempt Steve
+
+    • /ac unexempt <jugador>
+        Vuelve a incluir al jugador en las comprobaciones del anticheat.
+        Ejemplo: /ac unexempt Steve
+
+    • /ac exemptlist
+        Muestra la lista de jugadores exentos con su UUID/nombre.
+        Ejemplo: /ac exemptlist
+
+================================================================================
+                    SISTEMA DE PERSISTENCIA Y PRECEDENCIA
+================================================================================
+  1. Azyre.json:
+     Almacena los mundos exentos ('worlds') y los jugadores exentos con UUID
+     estables ('exempt_players'). Migra automáticamente exclusions.json si existe.
+
+  2. checks.yml:
+     Almacena el estado de activación global de cada check ('enabled') y las
+     desactivaciones específicas por mundo ('disabled_worlds').
+
+  3. Precedencia unificada y centralizada:
+     1º Jugador exento (Azyre.json, permisos, modo de juego o allow-flight) -> Check omitido.
+     2º Mundo exento (Azyre.json) -> Todos los checks omitidos en ese mundo.
+     3º Check deshabilitado globalmente (checks.yml) -> Check omitido en todos los mundos.
+     4º Check deshabilitado en el mundo específico (checks.yml disabled_worlds) -> Check omitido.
+     5º Check activo -> Se ejecuta la verificación.
+
+================================================================================
+                      CHECKS DISPONIBLES EN EL PLUGIN
+================================================================================
+  1. Speed        (Movement) - Velocidad horizontal por encima de sprint + ping.
+  2. Motion       (Movement) - Saltos excesivos o caídas por encima de terminal.
+  3. Glide        (Movement) - Caída más lenta de lo permitido (slow-fall).
+  4. Reach        (Combat)   - Alcance de golpe cuerpo a cuerpo excedido.
+  5. AutoClicker  (Combat)   - Clics excesivos (> 15 CPS) y patrones consistentes
+                               macro (> 15 CPS con intervalos estables).
+================================================================================

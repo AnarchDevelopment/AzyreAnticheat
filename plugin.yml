@@ -1,0 +1,89 @@
+name: AzyreAC
+version: 1.0.4_LX
+api: [2.0.0]
+main: AzyreAC\AzyreAC
+author: _NqtVyzer
+description: Anticheat plugin for PocketMine
+
+commands:
+  showalerts:
+    description: Toggle anticheat alerts on/off
+    usage: /showalerts <on|off>
+    aliases: [alerts]
+    permission: azyreac.command.showalerts
+  punishments:
+    description: Toggle anticheat punishments on/off
+    usage: /punishments <enable|disable>
+    aliases: [puns]
+    permission: azyreac.command.punishments
+  flags:
+    description: Toggle anticheat enforcement (cancel/deny actions) on/off
+    usage: /flags <on|off>
+    permission: azyreac.command.flags
+  add-exclusion:
+    description: Exclude a world from anticheat checks, flags and punishments
+    usage: /add-exclusion <world name>
+    aliases: [addexclusion, exworld]
+    permission: azyreac.command.addexclusion
+  remove-exclusion:
+    description: Remove a world from the anticheat exclusion list
+    usage: /remove-exclusion <world name>
+    aliases: [removeexclusion, unexworld]
+    permission: azyreac.command.removeexclusion
+  chistory:
+    description: Show the stored check logs of a player
+    usage: /chistory <player> [page]
+    aliases: [checkhistory]
+    permission: azyreac.command.chistory
+  disable-check:
+    description: Disable a specific check (speed, fly, glide, etc.) at runtime
+    usage: /disable-check <check name>
+    aliases: [disablecheck, checkoff]
+    permission: azyreac.command.disablecheck
+  enable-check:
+    description: Re-enable a disabled check
+    usage: /enable-check <check name>
+    aliases: [enablecheck, checkon]
+    permission: azyreac.command.enablecheck
+  checklist:
+    description: List all checks and whether each is enabled or disabled
+    usage: /checklist
+    aliases: [checks]
+    permission: azyreac.command.checklist
+  ac:
+    description: AzyreAC admin configuration, world checks and exemptions
+    usage: /ac <help|listworlds|wcheck|ccheck|cconfig|exempt|unexempt|exemptlist>
+    aliases: [azyre]
+    permission: azyreac.command.ac
+
+permissions:
+  azyreac.command.showalerts:
+    description: Allows toggling anticheat alerts
+    default: op
+  azyreac.command.punishments:
+    description: Allows toggling anticheat punishments
+    default: op
+  azyreac.command.flags:
+    description: Allows toggling anticheat enforcement
+    default: op
+  azyreac.command.addexclusion:
+    description: Allows excluding worlds from the anticheat
+    default: op
+  azyreac.command.removeexclusion:
+    description: Allows removing worlds from the anticheat exclusion list
+    default: op
+  azyreac.command.chistory:
+    description: Allows viewing player check history
+    default: op
+  azyreac.command.disablecheck:
+    description: Allows disabling checks at runtime
+    default: op
+  azyreac.command.enablecheck:
+    description: Allows re-enabling disabled checks
+    default: op
+  azyreac.command.checklist:
+    description: Allows listing checks and their state
+    default: op
+  azyreac.command.ac:
+    description: Allows exempting/unexempting players from all checks
+    default: op
