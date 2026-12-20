@@ -186,4 +186,9 @@ See [SECURITY.md](SECURITY.md).
 
 ## License
 
-See [LICENSE](LICENSE).
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+See the [LICENSE](LICENSE) file for the full license text.
+
+Copyright (C) AzyreAC contributors. This program comes with ABSOLUTELY NO WARRANTY.
+This is free software, and you are welcome to redistribute it under certain
+conditions; see the GPL-3.0 for details.

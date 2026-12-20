@@ -43,6 +43,11 @@ uphold this code.
 - Keep checks self-contained: a new detection belongs in its own method (or
   file) and must not assume it knows every PocketMine API.
 
+## Licensing
+
+By contributing to this project, you agree that your contributions will be
+licensed under the project's **GNU General Public License v3.0 (GPL-3.0)**.
+
 ## Reporting bugs and suggesting checks
 
 - Open an issue describing the bug, the exact steps to reproduce, and the
