@@ -1,4 +1,4 @@
-﻿name: Doxygen
+name: Doxygen
 
 on:
   push:
@@ -36,7 +36,11 @@ jobs:
         run: |
           set -euo pipefail
           SHORT_SHA="$(git -C ../AzyreAntiCheat rev-parse --short HEAD)"
+          ln -s ../AzyreAntiCheat/src src
+          ln -s ../AzyreAntiCheat/README.md README.md
+          ln -s ../AzyreAntiCheat/plugin.yml plugin.yml
           PROJECT_NUMBER="commit ${SHORT_SHA}" doxygen Doxyfile
+          rm -f src README.md plugin.yml
 
       - name: Publish to AzyreAC-Doxygen
         working-directory: AzyreAC-Doxygen
