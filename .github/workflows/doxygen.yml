@@ -41,7 +41,7 @@ jobs:
           ln -s AzyreAntiCheat/README.md ../README.md
           ln -s AzyreAntiCheat/plugin.yml ../plugin.yml
           PROJECT_NUMBER="commit ${SHORT_SHA}" doxygen Doxyfile
-          touch build/html/.nojekyll
+          touch docs/.nojekyll
           rm -f ../src ../README.md ../plugin.yml
 
       - name: Publish to AzyreAC-Doxygen
